@@ -1,0 +1,163 @@
+/* Core styling */
+.root {
+    -fx-background-color: #121214;
+    -fx-font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #e0e0e6;
+}
+.heading-large {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ff4d6d;
+}
+.heading-medium {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #e0e0e6;
+}
+.label-sub {
+    -fx-text-fill: #8a8a93;
+    -fx-font-size: 13px;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: linear-gradient(to right, #ff4d6d, #c9184a);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: linear-gradient(to right, #ff758f, #ff4d6d);
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 77, 109, 0.4), 10, 0, 0, 0);
+}
+.button:pressed {
+    -fx-background-color: #a4161a;
+}
+.button-secondary {
+    -fx-background-color: #2a2a35;
+    -fx-border-color: #4a4a5a;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: #e0e0e6;
+    -fx-cursor: hand;
+}
+.button-secondary:hover {
+    -fx-background-color: #3f3f4e;
+    -fx-text-fill: white;
+    -fx-effect: none;
+}
+
+/* Text fields and Text Areas */
+.text-field, .password-field, .combo-box, .date-picker {
+    -fx-background-color: #1e1e24;
+    -fx-border-color: #3a3a45;
+    -fx-border-width: 1px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-text-fill: white;
+    -fx-padding: 8px 12px;
+    -fx-prompt-text-fill: #6c757d;
+}
+.text-field:focused, .password-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #ff4d6d;
+    -fx-effect: dropshadow(three-pass-box, rgba(255, 77, 109, 0.2), 5, 0, 0, 0);
+}
+
+/* Date Picker adjustments */
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+
+/* Card layout (Glassmorphism card) */
+.card {
+    -fx-background-color: rgba(30, 30, 36, 0.7);
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-width: 1px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 15, 0, 0, 4);
+}
+
+/* Table View */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #2a2a35;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+.table-view .column-header-background {
+    -fx-background-color: #1e1e24;
+    -fx-background-radius: 8px 8px 0px 0px;
+}
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+.table-view .column-header .label {
+    -fx-text-fill: #ff4d6d;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+.table-row-cell {
+    -fx-background-color: #121214;
+    -fx-border-color: transparent transparent #1e1e24 transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-text-fill: white;
+}
+.table-row-cell:filled:hover {
+    -fx-background-color: #1c1c24;
+}
+.table-row-cell:filled:selected {
+    -fx-background-color: #2a1a20;
+    -fx-text-fill: #ff758f;
+}
+.table-row-cell .text {
+    -fx-fill: white;
+}
+
+/* Sidebar navigation */
+.sidebar {
+    -fx-background-color: #1a1a20;
+    -fx-padding: 20px 10px;
+    -fx-spacing: 15px;
+}
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b0b0b8;
+    -fx-alignment: center-left;
+    -fx-font-weight: normal;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+}
+.sidebar-btn:hover {
+    -fx-background-color: rgba(255, 77, 109, 0.1);
+    -fx-text-fill: #ff4d6d;
+}
+.sidebar-btn-active {
+    -fx-background-color: rgba(255, 77, 109, 0.15);
+    -fx-text-fill: #ff4d6d;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent transparent transparent #ff4d6d;
+    -fx-border-width: 0 0 0 4px;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}

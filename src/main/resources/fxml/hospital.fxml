@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="800.0" spacing="15.0" style="-fx-background-color: #121214; -fx-padding: 25px;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodfinder.controller.HospitalController">
+   <children>
+      <!-- Title -->
+      <Label styleClass="heading-medium" text="Partner Hospitals Directory" />
+      <Label styleClass="label-sub" text="View all clinics and medical centers participating in the Core Match Network" />
+
+      <!-- Hospitals Table -->
+      <TableView fx:id="tblHospitals" prefHeight="400.0" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+          <TableColumn fx:id="colName" prefWidth="180.0" text="Hospital Name" />
+          <TableColumn fx:id="colAddress" prefWidth="250.0" text="Physical Address" />
+          <TableColumn fx:id="colContact" prefWidth="150.0" text="Contact Info" />
+          <TableColumn fx:id="colCoords" prefWidth="120.0" text="Coordinates" />
+        </columns>
+      </TableView>
+   </children>
+</VBox>

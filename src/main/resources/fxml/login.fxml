@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550.0" prefWidth="650.0" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodfinder.controller.LoginController">
+   <children>
+      <VBox alignment="CENTER" fillWidth="false" layoutX="50.0" layoutY="30.0" prefHeight="490.0" prefWidth="550.0" spacing="20.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="50.0" AnchorPane.rightAnchor="50.0" AnchorPane.topAnchor="30.0">
+         <children>
+            <!-- Card Container -->
+            <VBox fx:id="cardContainer" alignment="TOP_CENTER" prefWidth="480.0" spacing="15.0" styleClass="card">
+               <children>
+                  <!-- Title Area -->
+                  <VBox alignment="CENTER" spacing="5.0">
+                     <children>
+                        <Label styleClass="heading-large" text="BLOOD FINDER">
+                           <font>
+                              <Font name="System Bold" size="26.0" />
+                           </font>
+                        </Label>
+                        <Label styleClass="label-sub" text="Proximity-based matching for life-saving donations" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </VBox>
+
+                  <!-- Status Banner -->
+                  <Label fx:id="lblStatus" alignment="CENTER" maxWidth="1.7976931348623157E308" prefHeight="30.0" style="-fx-text-fill: #ff4d6d; -fx-font-weight: bold; -fx-alignment: center;" text="" visible="false" />
+
+                  <!-- ================= LOGIN VIEW ================= -->
+                  <VBox fx:id="vboxLogin" spacing="12.0">
+                     <children>
+                        <Label styleClass="heading-medium" text="Log In" />
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Username" />
+                              <TextField fx:id="txtLoginUsername" promptText="Enter username" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Password" />
+                              <PasswordField fx:id="txtLoginPassword" promptText="Enter password" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="btnLogin" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" text="LOG IN" />
+                        <HBox alignment="CENTER" spacing="5.0">
+                           <children>
+                              <Label text="Don't have an account?" />
+                              <Hyperlink onAction="#toggleForm" text="Register now" />
+                           </children>
+                           <padding>
+                              <Insets top="10.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <!-- ================= REGISTRATION VIEW ================= -->
+                  <VBox fx:id="vboxRegister" managed="false" spacing="10.0" visible="false">
+                     <children>
+                        <Label styleClass="heading-medium" text="Register Account" />
+                        
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Account Type" />
+                                    <ComboBox fx:id="cmbRole" maxWidth="1.7976931348623157E308" onAction="#handleRoleChange" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Name" />
+                                    <TextField fx:id="txtRegName" promptText="Full Name / Hospital Name" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Username" />
+                                    <TextField fx:id="txtRegUsername" promptText="Unique handle" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Password" />
+                                    <PasswordField fx:id="txtRegPassword" promptText="Min 6 chars" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Contact Info" />
+                                    <TextField fx:id="txtRegContact" promptText="Phone number" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <HBox spacing="10.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Latitude" />
+                                    <TextField fx:id="txtRegLat" promptText="e.g. 40.7128" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Longitude" />
+                                    <TextField fx:id="txtRegLng" promptText="e.g. -74.0060" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- DONOR SPECIFIC FIELDS -->
+                        <HBox fx:id="hboxDonorFields" spacing="10.0">
+                           <children>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Blood Group" />
+                                    <ComboBox fx:id="cmbBloodGroup" maxWidth="1.7976931348623157E308" />
+                                 </children>
+                              </VBox>
+                              <VBox HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Last Donation Date (Optional)" />
+                                    <DatePicker fx:id="dpLastDonation" maxWidth="1.7976931348623157E308" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </HBox>
+
+                        <!-- HOSPITAL SPECIFIC FIELDS -->
+                        <VBox fx:id="vboxHospitalFields" managed="false" spacing="5.0" visible="false">
+                           <children>
+                              <Label text="Physical Address" />
+                              <TextField fx:id="txtRegAddress" promptText="Street address, City, State" />
+                           </children>
+                        </VBox>
+
+                        <Button fx:id="btnRegister" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleRegister" text="SIGN UP" />
+                        
+                        <HBox alignment="CENTER" spacing="5.0">
+                           <children>
+                              <Label text="Already have an account?" />
+                              <Hyperlink onAction="#toggleForm" text="Log in here" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

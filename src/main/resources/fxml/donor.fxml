@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefHeight="600.0" prefWidth="800.0" spacing="15.0" style="-fx-background-color: #121214; -fx-padding: 25px;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodfinder.controller.DonorController">
+   <children>
+      <!-- Title -->
+      <Label styleClass="heading-medium" text="Donors Directory" />
+
+      <!-- Filter Controls -->
+      <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="card" style="-fx-padding: 10px 15px;">
+         <children>
+            <Label text="Filter by Blood Group:" />
+            <ComboBox fx:id="cmbFilterBloodGroup" onAction="#handleFilterChange" prefWidth="120.0" />
+            <Button fx:id="btnClearFilter" mnemonicParsing="false" onAction="#handleClearFilter" styleClass="button-secondary" text="Clear" />
+            <Label fx:id="lblFilterStatus" styleClass="label-sub" text="Showing all donors" />
+         </children>
+      </HBox>
+
+      <!-- Main Layout Split -->
+      <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+         <children>
+            <!-- Table View Container -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <TableView fx:id="tblDonors" prefHeight="400.0" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colId" prefWidth="40.0" text="ID" />
+                      <TableColumn fx:id="colName" prefWidth="120.0" text="Name" />
+                      <TableColumn fx:id="colBloodGroup" prefWidth="80.0" text="Blood Group" />
+                      <TableColumn fx:id="colLastDonation" prefWidth="110.0" text="Last Donation" />
+                      <TableColumn fx:id="colEligibility" prefWidth="130.0" text="Eligibility" />
+                      <TableColumn fx:id="colContact" prefWidth="110.0" text="Contact" />
+                      <TableColumn fx:id="colDistance" prefWidth="90.0" text="Distance" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+
+            <!-- Registration Side Card (Only visible to Hospital) -->
+            <VBox fx:id="vboxAddDonor" prefWidth="250.0" spacing="10.0" styleClass="card">
+               <children>
+                  <Label style="-fx-font-weight: bold; -fx-font-size: 15px; -fx-text-fill: #ff4d6d;" text="Quick Register Donor" />
+                  
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Full Name" />
+                        <TextField fx:id="txtAddName" promptText="Enter full name" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Username" />
+                        <TextField fx:id="txtAddUsername" promptText="Choose handle" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Password" />
+                        <PasswordField fx:id="txtAddPassword" promptText="Min 6 chars" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Contact" />
+                        <TextField fx:id="txtAddContact" promptText="Phone number" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Blood Group" />
+                        <ComboBox fx:id="cmbAddBloodGroup" maxWidth="1.7976931348623157E308" />
+                     </children>
+                  </VBox>
+                  <VBox spacing="3.0">
+                     <children>
+                        <Label text="Last Donation" />
+                        <DatePicker fx:id="dpAddLastDonation" maxWidth="1.7976931348623157E308" />
+                     </children>
+                  </VBox>
+                  <HBox spacing="10.0">
+                     <children>
+                        <VBox HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Lat" />
+                              <TextField fx:id="txtAddLat" promptText="e.g. 40.7" />
+                           </children>
+                        </VBox>
+                        <VBox HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Lng" />
+                              <TextField fx:id="txtAddLng" promptText="e.g. -73.9" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  
+                  <Button fx:id="btnAddDonor" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleAddDonor" text="ADD DONOR" />
+                  <Label fx:id="lblAddStatus" style="-fx-text-fill: #ff4d6d; -fx-font-weight: bold; -fx-alignment: center;" text="" visible="false" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </children>
+</VBox>

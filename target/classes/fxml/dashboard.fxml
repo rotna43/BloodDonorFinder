@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1050.0" styleClass="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.bloodfinder.controller.DashboardController">
+   <children>
+      <HBox prefHeight="700.0" prefWidth="1050.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <!-- SIDEBAR -->
+            <VBox prefWidth="240.0" styleClass="sidebar">
+               <children>
+                  <!-- Sidebar Header -->
+                  <VBox alignment="CENTER_LEFT" spacing="5.0">
+                     <children>
+                        <Label styleClass="heading-large" text="BLOOD FINDER">
+                           <font>
+                              <Font name="System Bold" size="20.0" />
+                           </font>
+                        </Label>
+                        <Label styleClass="label-sub" text="Dashboard Core Network" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="20.0" top="10.0" />
+                     </VBox.margin>
+                     <padding>
+                        <Insets left="10.0" />
+                     </padding>
+                  </VBox>
+
+                  <!-- Sidebar Navigation Options -->
+                  <VBox spacing="8.0" VBox.vgrow="ALWAYS">
+                     <children>
+                        <Button fx:id="btnNavSummary" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavSummary" styleClass="sidebar-btn" text="Dashboard Summary" />
+                        <Button fx:id="btnNavDonors" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavDonors" styleClass="sidebar-btn" text="Donors Directory" />
+                        <Button fx:id="btnNavHospitals" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavHospitals" styleClass="sidebar-btn" text="Partner Hospitals" />
+                        <Button fx:id="btnNavRequests" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleNavRequests" styleClass="sidebar-btn" text="Blood Requests" />
+                     </children>
+                  </VBox>
+
+                  <!-- Session Details & Logout -->
+                  <VBox spacing="10.0">
+                     <children>
+                        <VBox style="-fx-background-color: #1a1a24; -fx-padding: 10px; -fx-background-radius: 6px;">
+                           <children>
+                              <Label fx:id="lblSessionName" style="-fx-font-weight: bold; -fx-text-fill: white;" text="User Name" />
+                              <Label fx:id="lblSessionRole" styleClass="label-sub" text="Role" />
+                           </children>
+                        </VBox>
+                        <Button fx:id="btnLogout" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogout" styleClass="button-secondary" text="LOG OUT" />
+                     </children>
+                     <VBox.margin>
+                        <Insets bottom="10.0" />
+                     </VBox.margin>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- CENTRAL CONTENT AREA -->
+            <StackPane fx:id="contentArea" HBox.hgrow="ALWAYS" style="-fx-background-color: #121214;">
+               <children>
+                  <!-- DEFAULT SUMMARY VIEW -->
+                  <VBox fx:id="vboxSummary" spacing="20.0" style="-fx-padding: 30px;">
+                     <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label styleClass="heading-medium" text="Dashboard Summary" />
+                           </children>
+                        </HBox>
+
+                        <!-- Stats Grid -->
+                        <GridPane hgap="20.0" vgap="20.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="100.0" prefHeight="100.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                           <children>
+                              <!-- Stat Card 1 -->
+                              <VBox alignment="CENTER_LEFT" spacing="5.0" styleClass="card" GridPane.columnIndex="0">
+                                 <children>
+                                    <Label styleClass="label-sub" text="TOTAL REGISTERED DONORS" />
+                                    <Label fx:id="lblStatDonors" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #ff4d6d;" text="0" />
+                                 </children>
+                              </VBox>
+                              <!-- Stat Card 2 -->
+                              <VBox alignment="CENTER_LEFT" spacing="5.0" styleClass="card" GridPane.columnIndex="1">
+                                 <children>
+                                    <Label styleClass="label-sub" text="ACTIVE REQUESTS" />
+                                    <Label fx:id="lblStatRequests" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #ff4d6d;" text="0" />
+                                 </children>
+                              </VBox>
+                              <!-- Stat Card 3 -->
+                              <VBox alignment="CENTER_LEFT" spacing="5.0" styleClass="card" GridPane.columnIndex="2">
+                                 <children>
+                                    <Label fx:id="lblStatLabel3" styleClass="label-sub" text="FULFILLED REQUESTS" />
+                                    <Label fx:id="lblStatValue3" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #4cc9f0;" text="0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </GridPane>
+
+                        <!-- Dynamic Role-Specific Section -->
+                        <VBox fx:id="vboxRoleContainer" spacing="10.0" VBox.vgrow="ALWAYS" styleClass="card">
+                           <children>
+                              <!-- Content will be injected dynamically -->
+                              <Label fx:id="lblRoleSectionTitle" styleClass="heading-medium" text="Updates &amp; Information" />
+                              <VBox fx:id="vboxRoleContent" spacing="10.0" VBox.vgrow="ALWAYS" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets />
+               </padding>
+            </StackPane>
+         </children>
+      </HBox>
+   </children>
+</AnchorPane>
